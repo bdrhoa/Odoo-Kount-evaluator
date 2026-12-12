@@ -1,0 +1,46 @@
+{
+  "profileVersion": 2,
+  "discovery": "confirmed",
+  "workflows": [
+    {
+      "workflow": "post_delayed_capture",
+      "evidence": {
+        "checkout": {
+          "path": "upstream/odoo/addons/website_sale/controllers/payment.py",
+          "locator": "shop_payment_transaction",
+          "finding": "Guest and member carts reach the locked shop transaction route before Demo simulation. Sale links separately use sale/controllers/portal.py portal_order_transaction. Both can gate before returning processing values."
+        },
+        "authorization": {
+          "path": "upstream/odoo/addons/payment_demo/models/payment_transaction.py",
+          "locator": "_apply_updates",
+          "finding": "Alternative capability only. Successful manual-mode simulation sets authorized before capture. Result then known. Gate before sales post-processing. No evidence this strategy was selected."
+        },
+        "capture": {
+          "path": "scripts/seed.py",
+          "locator": "capture_manually=True",
+          "finding": "Published test Demo defers capture. Express and tokenization off. A later manual capture calls payment_demo/models/payment_transaction.py _send_capture_request."
+        },
+        "orderState": {
+          "path": "upstream/odoo/addons/sale/models/payment_transaction.py",
+          "locator": "_check_amount_and_confirm_order",
+          "finding": "Already persisted quotation can confirm on sufficient authorization or done. No Kount disposition in baseline."
+        },
+        "webhooks": {
+          "path": "upstream/odoo/addons/payment_demo/models/payment_transaction.py",
+          "locator": "_apply_updates",
+          "finding": "Demo simulation controller calls _process. Capture, void and refund methods feed simulated outcomes directly. No payment webhook required. Separate authenticated Kount reviewer delivery absent."
+        },
+        "fulfillment": {
+          "path": "upstream/odoo/addons/sale_stock/models/sale_order.py",
+          "locator": "_action_confirm",
+          "finding": "Confirmation launches stock rules. Require hold before release including warehouse validation. Authorization alone is insufficient."
+        },
+        "deviceCollectionEntry": {
+          "path": "upstream/odoo/addons/payment/static/src/interactions/payment_form.js",
+          "locator": "_initiatePaymentFlow",
+          "finding": "Initialize on storefront including cart, direct checkout/payment and direct quotation portal loads before transaction RPC. Compare fresh sessions across navigation and direct entry. No baseline collector."
+        }
+      }
+    }
+  ]
+}

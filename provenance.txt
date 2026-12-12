@@ -1,0 +1,19 @@
+Client date 2026-12-11 America/Boise
+Merchant /Users/brad/Dropbox/Documents/src/kount/Odoo/Odoo
+poc/kount-run-121101 459ea5c075adfb92010c90bdf962061ccc976772
+Clean index and worktree including ordinary untracked files. Local ignored .env, upstream, dependencies, test artifacts and logs existed. No credentials read from .env.
+MCP /Users/brad/Dropbox/Documents/src/kount/kount-developer-mcp
+master 3d39ea55ccda20dcd6665beb67fca4c87dd59038 0.1.0 clean
+Framework v2 source copied byte-for-byte and types stripped externally with node:module.stripTypeScriptTypes. Zod 4.6.7.
+Host v26.3.0 Python 3.14.6 Docker Compose version v5.5.1 Engine 29.8.1 Playwright 1.66.0
+    image: postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97
+    image: odoo:19.0@sha256:bbd1adfd309c51fe0f37bb5393cd7af7daf4b0618abffefea7809659a33d73a0
+ea1030c2137a7458d8b745a5a21bc5118a475ef7909c7a4c66202467947d2fa3  docs/ACCEPTANCE_TESTS.md
+76a60d0da3d519d4972d93ced3df267094a181913a247c7bffde53d81d6f2eb5  docs/CLIENT_INTEGRATION_POLICY.md
+4a542fa979b8af9c22cf80572015ff187dd54f87af88c057169d61fc7451eb1e  src/resources/v2/integration-policy.ts
+4dcc8232bd9fa6d36ea3d7ca07eb100239166e75c84bb1271083f1de4004add2  src/acceptance/cli.ts
+8b21333fba9ad3840836fc16f9ab2f263a3052e0b4336ddafd442f82db2df8dc  src/acceptance/contract.ts
+79bb3fbe47c8b3162601ed7c2f58fd4cdfbc31ecef08e2979ecb687532bd676e  src/acceptance/device-collection.ts
+693911981b65f38fcfd20236e4d983c0232f64cd5ce414a53ec618ea4ffff922  src/acceptance/profile.ts
+7610f23eed75798bb1b9e5ef4fb6c20c552570c6d2b224261a45385e4d04d6b2  src/acceptance/reference.ts
+71cb63ed2a86eb69eb433b6c055e9ef2f36159f30d378a9459fa375300561074  src/acceptance/runner.ts

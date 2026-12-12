@@ -1,0 +1,31 @@
+# Local dependencies and machine-specific files
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+
+# Local credentials and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+secrets/
+
+# Keep new execution artifacts local. The frozen baseline is tracked explicitly.
+*.log
+audit*.json
+*-report.json
+/run-*
+/replay-*
+/reference-*
+/candidate-*
+/recordings*
+/snapshot*.json
+/reports/
+/test-results/
+/playwright-report/

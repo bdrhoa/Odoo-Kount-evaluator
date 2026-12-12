@@ -1,0 +1,60 @@
+audit8d2a2cc57a737e43 459ea5c075adfb92010c90bdf962061ccc976772
+ Volume audit8d2a2cc57a737e43_database Creating 
+ Volume audit8d2a2cc57a737e43_database Creating 
+ Network audit8d2a2cc57a737e43_default Creating 
+ Network audit8d2a2cc57a737e43_default Creating 
+ Volume audit8d2a2cc57a737e43_database Created 
+ Volume audit8d2a2cc57a737e43_database Created 
+ Network audit8d2a2cc57a737e43_default Created 
+ Network audit8d2a2cc57a737e43_default Created 
+ Container audit8d2a2cc57a737e43-db-1 Creating 
+ Container audit8d2a2cc57a737e43-db-1 Created 
+ Container audit8d2a2cc57a737e43-db-1 Starting 
+ Container audit8d2a2cc57a737e43-db-1 Started 
+ Container audit8d2a2cc57a737e43-db-1 Waiting 
+ Container audit8d2a2cc57a737e43-db-1 Healthy 
+ Container audit8d2a2cc57a737e43-db-1 Running 
+ Volume audit8d2a2cc57a737e43_filestore Creating 
+ Volume audit8d2a2cc57a737e43_filestore Creating 
+ Volume audit8d2a2cc57a737e43_filestore Created 
+ Volume audit8d2a2cc57a737e43_filestore Created 
+ Container audit8d2a2cc57a737e43-db-1 Waiting 
+ Container audit8d2a2cc57a737e43-db-1 Healthy 
+ Container audit8d2a2cc57a737e43-web-run-b69bbc6b8bf7 Creating 
+ Container audit8d2a2cc57a737e43-web-run-b69bbc6b8bf7 Created 
+ Container audit8d2a2cc57a737e43-db-1 Running 
+ Container audit8d2a2cc57a737e43-db-1 Waiting 
+ Container audit8d2a2cc57a737e43-db-1 Healthy 
+ Container audit8d2a2cc57a737e43-web-run-a83bfab273d4 Creating 
+ Container audit8d2a2cc57a737e43-web-run-a83bfab273d4 Created 
+Store seeded
+ Container audit8d2a2cc57a737e43-db-1 Running 
+ Container audit8d2a2cc57a737e43-web-1 Creating 
+ Container audit8d2a2cc57a737e43-web-1 Created 
+ Container audit8d2a2cc57a737e43-db-1 Waiting 
+ Container audit8d2a2cc57a737e43-db-1 Healthy 
+ Container audit8d2a2cc57a737e43-web-1 Starting 
+ Container audit8d2a2cc57a737e43-web-1 Started 
+ Container audit8d2a2cc57a737e43-db-1 Waiting 
+ Container audit8d2a2cc57a737e43-web-1 Waiting 
+ Container audit8d2a2cc57a737e43-db-1 Healthy 
+ Container audit8d2a2cc57a737e43-web-1 Healthy 
+ Container audit8d2a2cc57a737e43-web-1 Stopping 
+ Container audit8d2a2cc57a737e43-web-1 Stopped 
+ Container audit8d2a2cc57a737e43-web-1 Removing 
+ Container audit8d2a2cc57a737e43-web-1 Removed 
+ Container audit8d2a2cc57a737e43-db-1 Stopping 
+ Container audit8d2a2cc57a737e43-db-1 Stopped 
+ Container audit8d2a2cc57a737e43-db-1 Removing 
+ Container audit8d2a2cc57a737e43-db-1 Removed 
+ Volume audit8d2a2cc57a737e43_filestore Removing 
+ Volume audit8d2a2cc57a737e43_database Removing 
+ Network audit8d2a2cc57a737e43_default Removing 
+ Volume audit8d2a2cc57a737e43_filestore Removed 
+ Network audit8d2a2cc57a737e43_default Removed 
+ Volume audit8d2a2cc57a737e43_database Removed 
+Traceback (most recent call last):
+  File "/Users/brad/Odoo-Kount-evaluator/lab.py", line 30, in <module>
+    assert re.fullmatch(r'127\.0\.0\.1:\d+',addr)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

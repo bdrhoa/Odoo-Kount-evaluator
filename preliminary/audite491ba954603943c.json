@@ -1,0 +1,125 @@
+{
+  "project": "audite491ba954603943c",
+  "revision": "459ea5c075adfb92010c90bdf962061ccc976772",
+  "before": {
+    "transactions": 0,
+    "pickings": 0,
+    "providers": [
+      [
+        "custom",
+        "enabled",
+        null,
+        null,
+        null
+      ],
+      [
+        "demo",
+        "test",
+        true,
+        false,
+        false
+      ]
+    ],
+    "modules": 0,
+    "settings": 0,
+    "jobs": 0
+  },
+  "after": {
+    "transactions": 0,
+    "pickings": 0,
+    "providers": [
+      [
+        "custom",
+        "enabled",
+        null,
+        null,
+        null
+      ],
+      [
+        "demo",
+        "test",
+        true,
+        false,
+        false
+      ]
+    ],
+    "modules": 0,
+    "settings": 0,
+    "jobs": 0
+  },
+  "sessions": [
+    {
+      "member": false,
+      "line": 1,
+      "external": [
+        "fonts.googleapis.com"
+      ],
+      "blocked": [],
+      "hits": [],
+      "markup": false,
+      "direct": true
+    },
+    {
+      "member": true,
+      "line": 6,
+      "external": [
+        "fonts.googleapis.com"
+      ],
+      "blocked": [],
+      "hits": [],
+      "markup": false,
+      "direct": true
+    }
+  ],
+  "carts": [
+    [
+      1,
+      1,
+      "draft",
+      15.6
+    ],
+    [
+      6,
+      2,
+      "draft",
+      15.6
+    ]
+  ],
+  "restart": [
+    [
+      1,
+      1,
+      "draft",
+      15.6
+    ],
+    [
+      6,
+      2,
+      "draft",
+      15.6
+    ]
+  ],
+  "final": {
+    "transactions": 0,
+    "pickings": 0,
+    "providers": [
+      [
+        "custom",
+        "enabled",
+        null,
+        null,
+        null
+      ],
+      [
+        "demo",
+        "test",
+        true,
+        false,
+        false
+      ]
+    ],
+    "modules": 0,
+    "settings": 0,
+    "jobs": 0
+  }
+}

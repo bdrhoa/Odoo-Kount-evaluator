@@ -1,0 +1,12 @@
+detected ledger mutation evaluationRequests
+detected ledger mutation evaluationAttempts
+detected ledger mutation captures
+detected ledger mutation reporting
+detected synthetic mutation review-approval fulfillmentAllowed
+detected synthetic mutation retry-exhaustion-3 evaluationAttempts
+detected synthetic mutation permanent-fallback decisionSource
+detected synthetic mutation ambiguous-post reporting
+detected synthetic mutation reporting-restart reporting
+detected synthetic mutation duplicate-reviewer refunds
+detected synthetic mutation invalid-webhook review
+rejected malformed prerequisite fields 14

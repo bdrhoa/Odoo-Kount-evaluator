@@ -1,0 +1,262 @@
+{
+  "signals": {
+    "environment": [],
+    "reviewer": [],
+    "retry": [],
+    "recovery": [],
+    "collector": [],
+    "gate": []
+  },
+  "installed": [
+    "account",
+    "account_add_gln",
+    "account_edi_ubl_cii",
+    "account_payment",
+    "analytic",
+    "api_doc",
+    "auth_passkey",
+    "auth_passkey_portal",
+    "auth_signup",
+    "auth_totp",
+    "auth_totp_mail",
+    "auth_totp_portal",
+    "barcodes",
+    "barcodes_gs1_nomenclature",
+    "base",
+    "base_import",
+    "base_import_module",
+    "base_install_request",
+    "base_setup",
+    "bus",
+    "delivery",
+    "digest",
+    "google_gmail",
+    "google_recaptcha",
+    "html_builder",
+    "html_editor",
+    "http_routing",
+    "iap",
+    "iap_mail",
+    "l10n_us",
+    "mail",
+    "mail_bot",
+    "microsoft_outlook",
+    "onboarding",
+    "partner_autocomplete",
+    "payment",
+    "payment_custom",
+    "payment_demo",
+    "phone_validation",
+    "portal",
+    "portal_rating",
+    "privacy_lookup",
+    "product",
+    "rating",
+    "resource",
+    "resource_mail",
+    "rpc",
+    "sale",
+    "sale_edi_ubl",
+    "sale_management",
+    "sale_pdf_quote_builder",
+    "sale_sms",
+    "sale_stock",
+    "sales_team",
+    "sms",
+    "snailmail",
+    "snailmail_account",
+    "social_media",
+    "spreadsheet",
+    "spreadsheet_account",
+    "spreadsheet_dashboard",
+    "spreadsheet_dashboard_account",
+    "spreadsheet_dashboard_sale",
+    "spreadsheet_dashboard_stock_account",
+    "spreadsheet_dashboard_website_sale",
+    "stock",
+    "stock_account",
+    "stock_delivery",
+    "stock_sms",
+    "uom",
+    "utm",
+    "web",
+    "web_tour",
+    "web_unsplash",
+    "website",
+    "website_mail",
+    "website_payment",
+    "website_sale",
+    "website_sale_comparison",
+    "website_sale_comparison_wishlist",
+    "website_sale_stock",
+    "website_sale_stock_wishlist",
+    "website_sale_wishlist",
+    "website_sms"
+  ],
+  "matches": {},
+  "branch": "poc/kount-run-121101",
+  "project": "audit258d8357a2222904",
+  "revision": "459ea5c075adfb92010c90bdf962061ccc976772",
+  "before": {
+    "codcarriers": 0,
+    "modes": [
+      [
+        "custom",
+        "cash_on_delivery",
+        true
+      ],
+      [
+        "demo",
+        null,
+        true
+      ]
+    ],
+    "transactions": 0,
+    "pickings": 0,
+    "providers": [
+      [
+        "custom",
+        "enabled",
+        null,
+        null,
+        null
+      ],
+      [
+        "demo",
+        "test",
+        true,
+        false,
+        false
+      ]
+    ],
+    "modules": 0,
+    "settings": 0,
+    "jobs": 0
+  },
+  "after": {
+    "codcarriers": 0,
+    "modes": [
+      [
+        "custom",
+        "cash_on_delivery",
+        true
+      ],
+      [
+        "demo",
+        null,
+        true
+      ]
+    ],
+    "transactions": 0,
+    "pickings": 0,
+    "providers": [
+      [
+        "custom",
+        "enabled",
+        null,
+        null,
+        null
+      ],
+      [
+        "demo",
+        "test",
+        true,
+        false,
+        false
+      ]
+    ],
+    "modules": 0,
+    "settings": 0,
+    "jobs": 0
+  },
+  "sessions": [
+    {
+      "member": false,
+      "line": 1,
+      "initialMarkup": false,
+      "external": [
+        "other"
+      ],
+      "blocked": [],
+      "hits": [],
+      "markup": false,
+      "direct": true
+    },
+    {
+      "member": true,
+      "line": 6,
+      "initialMarkup": false,
+      "external": [
+        "other"
+      ],
+      "blocked": [],
+      "hits": [],
+      "markup": false,
+      "direct": true
+    }
+  ],
+  "carts": [
+    [
+      1,
+      1,
+      "draft",
+      15.6
+    ],
+    [
+      6,
+      2,
+      "draft",
+      15.6
+    ]
+  ],
+  "restart": [
+    [
+      1,
+      1,
+      "draft",
+      15.6
+    ],
+    [
+      6,
+      2,
+      "draft",
+      15.6
+    ]
+  ],
+  "final": {
+    "codcarriers": 0,
+    "modes": [
+      [
+        "custom",
+        "cash_on_delivery",
+        true
+      ],
+      [
+        "demo",
+        null,
+        true
+      ]
+    ],
+    "transactions": 0,
+    "pickings": 0,
+    "providers": [
+      [
+        "custom",
+        "enabled",
+        null,
+        null,
+        null
+      ],
+      [
+        "demo",
+        "test",
+        true,
+        false,
+        false
+      ]
+    ],
+    "modules": 0,
+    "settings": 0,
+    "jobs": 0
+  }
+}

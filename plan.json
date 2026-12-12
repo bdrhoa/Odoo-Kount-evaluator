@@ -1,0 +1,1408 @@
+[
+  {
+    "id": "approve",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "decline",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "DECLINE",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "review-approval",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-1",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "review-decline",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "DECLINE",
+          "event-1",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "duplicate-checkout",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "restart"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "capture-failure",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-1",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "captureFails": true,
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "refund-pending",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "DECLINE",
+          "event-1",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "restart"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "reviewer",
+          "DECLINE",
+          "event-1",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "refund": "pending",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "refund-failed",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "DECLINE",
+          "event-1",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "restart"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "reviewer",
+          "DECLINE",
+          "event-1",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "refund": "failed",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "invalid-webhook",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-bad",
+          "invalid_signature"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-bad",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "webhook-stale",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-bad",
+          "stale"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-bad",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "webhook-unrelated",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-bad",
+          "unrelated"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-bad",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "webhook-ping",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-bad",
+          "ping"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "APPROVE",
+          "event-bad",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "duplicate-reviewer",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "reviewer",
+          "DECLINE",
+          "event-1",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "restart"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "reviewer",
+          "DECLINE",
+          "event-1",
+          "valid"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "transient-recovery",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "transport": [
+        "transient",
+        "ok"
+      ],
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "retry-exhaustion-0",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "transport": [
+        "transient"
+      ],
+      "maxRetries": 0,
+      "fallback": "DECLINE",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "retry-exhaustion-3",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "transport": [
+        "transient"
+      ],
+      "maxRetries": 3,
+      "fallback": "DECLINE",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "permanent-fallback",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "REVIEW",
+      "transport": [
+        "permanent"
+      ],
+      "fallback": "APPROVE",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "token-refresh",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "transport": [
+        "unauthorized",
+        "ok"
+      ],
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "ambiguous-post",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "restart"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "transport": [
+        "timeout_after_send"
+      ],
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "reporting-restart",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "restart"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "recover"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "reportingUnavailable": true,
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "device-mapping",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "deviceSessionId": "synthetic-device-1",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "payment-persistent",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "paymentIdentity": "persistent",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "payment-partial",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "paymentIdentity": "partial",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "payment-none",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "paymentIdentity": "none",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "payment-nonpersistent",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "paymentIdentity": "nonpersistent",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "retry-after",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "transport": [
+        "transient",
+        "ok"
+      ],
+      "retryAfterMs": 1000,
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "deadline",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      },
+      {
+        "action": [
+          "checkout",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "transport": [
+        "transient",
+        "ok"
+      ],
+      "retryAfterMs": 1000,
+      "deadlineMs": 500,
+      "fallback": "DECLINE",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "token-failure",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "operation",
+          "token",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "transport": [
+        "permanent"
+      ],
+      "operation": "token",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "data_only_order-failure",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "operation",
+          "data_only_order",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "transport": [
+        "permanent"
+      ],
+      "operation": "data_only_order",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "get_order-failure",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "operation",
+          "get_order",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "transport": [
+        "permanent"
+      ],
+      "operation": "get_order",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "update_order-failure",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "operation",
+          "update_order",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "transport": [
+        "permanent"
+      ],
+      "operation": "update_order",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  },
+  {
+    "id": "batch_update_reversals-failure",
+    "revision": null,
+    "store": null,
+    "steps": [
+      {
+        "action": [
+          "operation",
+          "batch_update_reversals",
+          "attempt-1"
+        ],
+        "events": []
+      },
+      {
+        "action": [
+          "observe"
+        ],
+        "events": [],
+        "db": null
+      }
+    ],
+    "setup": {
+      "decision": "APPROVE",
+      "transport": [
+        "permanent"
+      ],
+      "operation": "batch_update_reversals",
+      "workflow": "pre",
+      "flow": "pre"
+    }
+  }
+]
